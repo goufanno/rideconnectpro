@@ -1,0 +1,162 @@
+Build a minimal community-based ride coordination application. 
+This should be a very small MVP focused only on the core functionality.
+
+GENERAL PRINCIPLES
+
+- No email login
+- No authentication system
+- No user accounts
+- Users only provide a username
+- Keep the architecture simple and lightweight
+- Do not over-engineer the solution
+- Focus on functionality and clarity
+
+COMMUNITY SYSTEM
+
+The application is organized around private communities.
+
+Users can either create a community or join an existing one.
+
+Create Community
+Fields:
+- communityName
+- communityPassword (exactly 8 characters)
+
+The creator chooses the password.
+
+Join Community
+Fields:
+- username
+- communityName
+- communityPassword
+
+Rules:
+- usernames are NOT unique
+- multiple users may use the same username
+- no permanent accounts are required
+- simple persistence is enough
+
+DATA ISOLATION
+
+All rides and requests belong to a specific community.
+
+Users inside one community can ONLY see:
+- ride offers
+- ride requests
+
+created inside that same community.
+
+APPLICATION STRUCTURE
+
+Once inside a community, the application is split into two clearly separated sections:
+
+1. Ride Offers
+2. Ride Requests
+
+These sections should be visually separated in the interface.
+
+RIDE OFFERS
+
+Users can register a planned car ride.
+
+Fields:
+- startLocation
+- destination
+- date
+- time
+- availableSeats
+
+No description field is needed.
+
+Each ride should be displayed as a simple card.
+
+INTEREST IN A RIDE
+
+Other users can click an "Interested" button on a ride.
+
+Flow:
+1. The interest request is sent to the ride creator
+2. The ride creator can confirm the request
+
+If confirmed:
+- availableSeats decreases by 1
+- both users are marked as "confirmed"
+
+Important:
+Do NOT automatically close the ride when seats reach zero.
+
+RIDE REQUESTS
+
+Users can request a ride.
+
+Fields:
+- start
+- destination
+- date
+
+No comment field.
+
+Each request should be displayed as a card.
+
+RESPONDING TO A REQUEST
+
+Other users can respond to a request by clicking:
+
+"Offer Ride"
+
+Flow:
+1. The ride offer is sent to the user who created the request
+2. The request creator sees the offer
+3. The offer has two possible states:
+   - pending
+   - accepted
+
+If accepted:
+- both users see that a ride has been found
+- display a simple message such as "Ride Found"
+
+Do NOT automatically remove or close the request.
+
+CREATOR PRIVILEGES
+
+The community creator has no special permissions.
+
+They cannot:
+- delete posts
+- moderate users
+
+USER INTERFACE
+
+Start Screen:
+- Create Community
+- Join Community
+
+Inside Community:
+Two main sections:
+
+Ride Offers
+Ride Requests
+
+Each section displays cards for rides or requests.
+
+Each card contains:
+- the ride or request information
+- action buttons (Interested or Offer Ride)
+
+DESIGN GOAL
+
+The interface should be minimal and clean.
+
+Focus on:
+- simple layout
+- easy interaction
+- clarity
+
+This project is only an MVP prototype.
+Avoid advanced features such as:
+
+- messaging
+- notifications
+- maps
+- payments
+- rating systems
